@@ -1,0 +1,56 @@
+:root {
+  /* Core Surfaces */
+  --bg-deep: #090b16;
+  --bg-surface: #12162b;
+  --bg-surface-alt: #181d38;
+  --bg-elevated: #21284d;
+  --bg-scope: #070a14;
+
+  /* Vibrant Bluish-Purple, Teal, Coral Red & Amber Palette */
+  --purple: #7c66ff;
+  --purple-bright: #9d8cff;
+  --purple-deep: #4e3cc4;
+  --purple-glow: rgba(124, 102, 255, 0.35);
+
+  --teal: #00e5c3;
+  --teal-soft: rgba(0, 229, 195, 0.16);
+  --teal-glow: rgba(0, 229, 195, 0.35);
+
+  --coral: #ff4d6d;
+  --coral-soft: rgba(255, 77, 109, 0.16);
+  --coral-glow: rgba(255, 77, 109, 0.35);
+
+  --amber: #ffb703;
+  --amber-soft: rgba(255, 183, 3, 0.16);
+
+  /* Text & Borders */
+  --text-main: #f8fafc;
+  --text-muted: #a6b1d0;
+  --text-dim: #7480a6;
+  --border-subtle: rgba(157, 140, 255, 0.22);
+  --border-strong: rgba(157, 140, 255, 0.45);
+
+  /* Breadboard Palette */
+  --bb-body: #e8ecf4;
+  --bb-gutter: #cfd7e6;
+  --bb-hole: #1b2135;
+  --bb-rail-pos: #ff4d6d;
+  --bb-rail-neg: #2f80ed;
+
+  /* Typography */
+  --font-sans: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: "Cascadia Code", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Radii & Shapes */
+  --radius-card: 18px;
+  --radius-btn: 14px 4px 14px 4px;
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.42);
+  --shadow-glow-purple: 0 0 20px rgba(124, 102, 255, 0.32);
+  --shadow-glow-teal: 0 0 18px rgba(0, 229, 195, 0.28);
+
+  /* Transitions */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
