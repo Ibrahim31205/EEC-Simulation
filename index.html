@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Electrical and Electronic Circuits — Virtual Breadboard Lab</title>
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Background Ambient Glow -->
+  <div class="bg-orb bg-orb-1" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-2" aria-hidden="true"></div>
+
+  <!-- Top Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="26" height="26" fill="none">
+            <path d="M4 16H9L12 8L17 24L21 13L24 16H28" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">Electrical and Electronic Circuits</h1>
+          <p class="brand-sub">Interactive Virtual Breadboard &amp; Simulation Lab</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="guideToggleBtn" class="btn btn-outline-teal" type="button" aria-expanded="false">
+          <span class="btn-dot"></span> How to Use
+        </button>
+        <button id="resetExpBtn" class="btn btn-outline-coral" type="button">
+          Reset Lab
+        </button>
+      </div>
+    </div>
+
+    <!-- Experiment Switcher -->
+    <nav class="exp-nav" aria-label="Experiments">
+      <button class="exp-tab active" data-exp="0" type="button">
+        <span class="exp-num">01</span>
+        <span class="exp-name">Series Clipper</span>
+      </button>
+      <button class="exp-tab" data-exp="1" type="button">
+        <span class="exp-num">02</span>
+        <span class="exp-name">Zener Regulator</span>
+      </button>
+      <button class="exp-tab" data-exp="2" type="button">
+        <span class="exp-num">03</span>
+        <span class="exp-name">CE Amplifier</span>
+      </button>
+      <button class="exp-tab" data-exp="3" type="button">
+        <span class="exp-num">04</span>
+        <span class="exp-name">Current Mirror</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Quick Instructions Drawer -->
+  <section id="guidePanel" class="guide-panel hidden" aria-label="User Guide">
+    <div class="guide-grid">
+      <div class="guide-step">
+        <span class="guide-badge">1</span>
+        <div>
+          <h3>Tap the Breadboard</h3>
+          <p>Components with glowing outlines are interactive! Click/tap diodes, batteries, or switches directly on the board to modify the circuit.</p>
+        </div>
+      </div>
+      <div class="guide-step">
+        <span class="guide-badge">2</span>
+        <div>
+          <h3>Probe the Oscilloscope</h3>
+          <p>Hover with your mouse or slide your finger across the waveform plot to measure exact voltages, currents, and thresholds.</p>
+        </div>
+      </div>
+      <div class="guide-step">
+        <span class="guide-badge">3</span>
+        <div>
+          <h3>Use Presets &amp; Log Data</h3>
+          <p>Use one-tap lab presets to test each course manual case, check off completed steps, and export your observations as a CSV report.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Workspace -->
+  <main class="workspace">
+    <!-- Experiment Banner -->
+    <section class="exp-header-card">
+      <div class="exp-header-text">
+        <span id="expTag" class="pill-tag">Experiment 01</span>
+        <h2 id="expTitle">Series Clipper</h2>
+        <p id="expSubtitle">Investigate positive and negative clipping with and without external DC bias.</p>
+      </div>
+      <div id="presetBar" class="preset-bar" aria-label="Quick Lab Presets"></div>
+    </section>
+
+    <!-- Primary Simulation Grid -->
+    <div class="sim-grid">
+      <!-- Left Column: Breadboard / Schematic + Controls -->
+      <div class="col-left">
+        <!-- Breadboard / Schematic Card -->
+        <section class="card board-card">
+          <div class="card-head">
+            <div class="card-head-title">
+              <span class="status-led" id="circuitLed"></span>
+              <h3>Interactive Workbench</h3>
+            </div>
+            <div class="segmented" role="tablist" aria-label="View mode">
+              <button class="seg-btn active" id="viewBreadboardBtn" type="button">Breadboard</button>
+              <button class="seg-btn" id="viewSchematicBtn" type="button">Schematic</button>
+            </div>
+          </div>
+
+          <div class="board-hint" id="boardHint">
+            Tip: Tap highlighted components directly on the board to flip or toggle them.
+          </div>
+
+          <div class="board-stage" id="boardStage">
+            <!-- Dynamic Interactive SVG injected by app.js -->
+          </div>
+
+          <!-- Live Status Strip -->
+          <div class="status-strip" id="statusStrip"></div>
+        </section>
+
+        <!-- Controls Card -->
+        <section class="card controls-card">
+          <div class="card-head">
+            <h3>Circuit Parameters</h3>
+            <button id="logReadingBtn" class="btn btn-teal-solid btn-sm" type="button">
+              + Log Reading
+            </button>
+          </div>
+          <div id="controlsContainer" class="controls-grid"></div>
+        </section>
+      </div>
+
+      <!-- Right Column: Oscilloscope + Live Readouts -->
+      <div class="col-right">
+        <!-- Oscilloscope / Plotter Card -->
+        <section class="card scope-card">
+          <div class="card-head">
+            <div class="card-head-title">
+              <h3>Live Oscilloscope &amp; Plotter</h3>
+              <span class="scope-mode-badge" id="scopeModeBadge">Time Domain</span>
+            </div>
+            <div class="scope-actions">
+              <button id="playPauseBtn" class="btn btn-purple-solid btn-sm" type="button">Pause</button>
+            </div>
+          </div>
+
+          <div class="scope-legend" id="scopeLegend"></div>
+
+          <div class="scope-wrap" id="scopeWrap">
+            <canvas id="scopeCanvas" aria-label="Circuit waveform graph"></canvas>
+            <div id="probeTooltip" class="probe-tooltip hidden"></div>
+          </div>
+
+          <p class="scope-tip">Hover or drag across the plot to measure exact node values.</p>
+        </section>
+
+        <!-- Live Telemetry Readouts -->
+        <section class="card metrics-card">
+          <div class="card-head">
+            <h3>Live Measurements</h3>
+            <span class="formula-chip" id="formulaChip"></span>
+          </div>
+          <div id="metricsGrid" class="metrics-grid"></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Bottom Learning & Reporting Tabs -->
+    <section class="card study-card">
+      <div class="study-tabs" role="tablist">
+        <button class="study-tab active" data-study="steps" type="button">Lab Steps &amp; Checklist</button>
+        <button class="study-tab" data-study="theory" type="button">Concepts &amp; Viva Q&amp;A</button>
+        <button class="study-tab" data-study="table" type="button">Observation Table (<span id="logCount">0</span>)</button>
+      </div>
+
+      <!-- Panel 1: Checklist -->
+      <div class="study-panel active" id="panel-steps">
+        <div class="progress-row">
+          <span id="progressLabel">0 of 0 steps completed</span>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+        <ul id="checklistEl" class="checklist"></ul>
+      </div>
+
+      <!-- Panel 2: Theory & Q&A -->
+      <div class="study-panel" id="panel-theory">
+        <div id="qaContainer" class="qa-list"></div>
+      </div>
+
+      <!-- Panel 3: Observation Logger -->
+      <div class="study-panel" id="panel-table">
+        <div class="table-toolbar">
+          <p class="muted-text">Click <strong>+ Log Reading</strong> while varying parameters to build your lab table.</p>
+          <div class="table-actions">
+            <button id="clearLogsBtn" class="btn btn-outline-coral btn-sm" type="button">Clear</button>
+            <button id="exportCsvBtn" class="btn btn-teal-solid btn-sm" type="button">Export CSV</button>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table class="obs-table" id="obsTable">
+            <thead id="obsHead"></thead>
+            <tbody id="obsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p><strong>Electrical and Electronic Circuits</strong> &bull; Virtual Breadboard &amp; Simulation Workbench &bull; Built with Vanilla HTML, CSS &amp; JS</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
